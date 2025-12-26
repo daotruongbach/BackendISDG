@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Đang xử lý thanh toán</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        h1 { font-size: 24px; margin-bottom: 10px; font-weight: 600; }
+        p { font-size: 16px; opacity: 0.9; line-height: 1.6; }
+        .success { color: #4ade80; }
+        .error { color: #f87171; }
+        .info { margin-top: 20px; font-size: 14px; opacity: 0.7; }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <div class='spinner'></div>
+        <h1>Đang xử lý thanh toán...</h1>
+        <p id='message'>Vui lòng chờ trong giây lát</p>
+        <p class='info' id='info'></p>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('pay_status') || 'processing';
+        const orderId = urlParams.get('order_id') || '';
+        const amount = urlParams.get('amount') || '';
+        const code = urlParams.get('code') || '';
+
+        const messageEl = document.getElementById('message');
+        const infoEl = document.getElementById('info');
+        
+        const deepLinkParams = new URLSearchParams({
+            status: status,
+            order_id: orderId,
+            amount: amount,
+            code: code
+        });
+        const deepLink = isdgapp://payment/return?;
+
+        console.log('Deep Link:', deepLink);
+        console.log('Status:', status);
+
+        if (status === 'success') {
+            messageEl.innerHTML = '<span class=\"success\"> Thanh toán thành công!</span>';
+            infoEl.textContent = Đơn hàng # - Số tiền: đ;
+            
+            setTimeout(() => {
+                window.location.href = deepLink;
+                
+                setTimeout(() => {
+                    infoEl.innerHTML = <p>Nếu app không tự động mở, <a href=\"\" class=\"btn\">Nhấn vào đây</a></p>;
+                }, 2000);
+            }, 1000);
+            
+        } else if (status === 'fail') {
+            messageEl.innerHTML = '<span class=\"error\"> Thanh toán thất bại</span>';
+            infoEl.textContent = Mã lỗi: ;
+            
+            setTimeout(() => {
+                window.location.href = deepLink;
+                
+                setTimeout(() => {
+                    infoEl.innerHTML = <p>Nếu app không tự động mở, <a href=\"\" class=\"btn\">Nhấn vào đây</a></p>;
+                }, 2000);
+            }, 1500);
+        } else {
+            setTimeout(() => {
+                window.location.href = deepLink;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
